@@ -19,7 +19,7 @@ first[12][1]='응시생수';first[13][1]='총 점';first[14][1]='평 균';
 [21,20,17.5,22.5,15].forEach((v,i)=>first[14][cols[i]]=v);
 const a=V.parseMatrix(first,ref,{file:'test-2-1.xlsx',sheet:'sheet1'});
 assert.equal(a.students.length,2);assert.equal(a.columns.length,5);assert.equal(a.source.classLabel,'2-1');
-assert.deepEqual(a.columns.map(x=>x.matched),[true,true,true,true,true]);
+assert.deepEqual(Array.from(a.columns,x=>x.matched),[true,true,true,true,true]);
 const ar=V.review(a,ref);
 assert.equal(ar.audit.length,10);
 assert.equal(ar.audit.filter(x=>x.kind==='invalid').length,1);
