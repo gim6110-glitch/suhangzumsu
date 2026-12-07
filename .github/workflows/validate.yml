@@ -21,10 +21,13 @@ jobs:
           node --check scanner-v2.js
           node --check plan-import-v2.js
           node --check scoreguard-v3.js
+          node --check excel-audit-engine.js
+          node --check excel-audit-ui.js
       - name: Reference data and table scan
         run: |
           node tests/verify.mjs
           node tests/v3-safety.mjs
+          node tests/excel-audit.mjs
 
       - name: Install browser test runtime
         run: |
