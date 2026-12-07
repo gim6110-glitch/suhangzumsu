@@ -14,6 +14,8 @@
 <script defer src="./scanner-v2.js"></script>
 <script defer src="./plan-import-v2.js"></script>
 <script defer src="./scoreguard-v3.js"></script>
+<script defer src="./excel-audit-engine.js"></script>
+<script defer src="./excel-audit-ui.js"></script>
 </head>
 <body>
 <div class="shell">
@@ -27,7 +29,7 @@
 <nav class="nav" aria-label="주 메뉴">
 <button class="nav-link active" data-tab="dashboard"><span>▦</span> 대시보드</button>
 <button class="nav-link" data-tab="reference"><span>▤</span> 평가계획 · 가능 점수</button>
-<button class="nav-link" data-tab="verify"><span>◉</span> 일람표 PDF 검증</button>
+<button class="nav-link" data-tab="verify"><span>◉</span> 일람표 PDF·Excel 검증</button>
 <button class="nav-link" data-tab="guide"><span>?</span> 이용 안내</button>
 </nav>
 <div class="sidebar-bottom"><div class="mini-label">개인정보 보호</div><p>이름·학번을 읽지 않고 점수 열만 분석합니다. 원본 파일은 외부 서버로 전송하지 않습니다.</p><div class="side-tag">브라우저 내부 처리</div></div>
@@ -45,7 +47,7 @@
 </div>
 <div class="steps">
 <div class="step-card"><div class="step-count">01</div><h3>평가계획 확인</h3><p>3종의 2026년 평가계획 중 학년·과정을 선택하거나 다른 평가계획 PDF를 업로드합니다.</p><button class="text-btn" data-go="reference">가능 점수 보기 <span>→</span></button></div>
-<div class="step-card"><div class="step-count">02</div><h3>일람표 읽기</h3><p>수행평가 일람표 PDF를 넣고 점수 열과 평가 영역의 대응을 확인합니다.</p><button class="text-btn" data-go="verify">일람표 검증하기 <span>→</span></button></div>
+<div class="step-card"><div class="step-count">02</div><h3>일람표 읽기</h3><p>수행평가 Excel 파일을 업로드해 학생별 점수·합계를 전수 대조하거나 스캔 PDF를 분석합니다.</p><button class="text-btn" data-go="verify">일람표 검증하기 <span>→</span></button></div>
 <div class="step-card"><div class="step-count">03</div><h3>오류 확인·저장</h3><p>정상·오류 의심·판독 확인을 구분하고 익명 CSV로 결과를 저장합니다.</p><button class="text-btn" data-go="guide">검증 방식 알아보기 <span>→</span></button></div>
 </div>
 <div class="notice"><span class="notice-icon">ⓘ</span><div><b>점수 검증의 범위</b><p>가능한 점수라는 판정은 <b>채점이 올바르다는 증명이 아닙니다.</b> 항목별 원점수와 인정점·결시 처리 근거는 별도로 확인해야 합니다. OCR 판독이 의심스러우면 먼저 숫자를 수정해 재검증하세요.</p></div></div>
@@ -60,7 +62,7 @@
 <div class="table-wrap"><table><thead><tr><th>학과 / 과목</th><th>평가 영역</th><th>만점</th><th>기본</th><th>가능 점수 수</th><th>상태</th></tr></thead><tbody id="all-areas-body"></tbody></table></div>
 </section>
 <section id="verify" class="page">
-<div class="eyebrow">SCORE AUDIT</div><h1>수행평가 일람표 검증</h1><p class="section-desc">스캔 PDF도 가능하며, 25쪽 이상의 PDF도 처리합니다. 학번·이름이 아닌 <b>학생 행 번호</b>로 표시됩니다. 파일은 업로드 서버에 저장되지 않습니다.</p>
+<div class="eyebrow">SCORE AUDIT</div><h1>수행평가 일람표 PDF·Excel 검증</h1><p class="section-desc">스캔 PDF도 가능하며, 25쪽 이상의 PDF도 처리합니다. 학번·이름이 아닌 <b>학생 행 번호</b>로 표시됩니다. 파일은 업로드 서버에 저장되지 않습니다.</p>
 <div class="upload-panel" id="sheet-drop"><div class="upload-mark large">↥</div><h2>수행평가 일람표 PDF 선택</h2><p>PDF 파일을 여기에 놓거나 파일을 선택하세요. 파일당 최대 150쪽, 페이지마다 점수 열 연결을 확인합니다.</p><label for="sheet-input" class="btn primary">일람표 PDF 선택</label><input id="sheet-input" type="file" multiple accept=".pdf,application/pdf" hidden><small>표준 가로형 / 능력단위 소계 포함형 지원 · 스캔본은 OCR이 필요합니다</small></div>
 <div class="processing" id="processing" hidden><div class="spinner"></div><div><b id="processing-title">PDF 분석 중</b><p id="processing-detail">표 구조를 확인하고 있습니다.</p></div></div>
 <div id="scan-result" hidden>
