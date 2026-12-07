@@ -37,3 +37,5 @@ jobs:
         run: node tests/browser-smoke.mjs
       - name: OCR browser test using a synthetic scanned PDF
         run: node tests/ocr-browser.mjs
+      - name: End-to-end XLSX upload and anonymous export
+        run: node tests/excel-browser.mjs
