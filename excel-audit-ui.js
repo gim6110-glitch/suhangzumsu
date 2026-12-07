@@ -31,7 +31,7 @@ function gxInit(){
  panel.innerHTML=[
  '<div class="section-top"><div><div class="eyebrow">EXCEL SCORE AUDIT</div><h2>수행평가 엑셀 전수 검증</h2>',
  '<p class="section-desc">평가계획 PDF를 먼저 선택하고 2-1.xlsx, 2-2.xlsx 같은 학급별 일람표를 올려주세요. 이름과 학번은 결과에 저장하지 않습니다.</p></div></div>',
- '<div class="gx-upload"><label class="btn primary" for="gx-file">엑셀 일람표 선택</label><input type="file" id="gx-file" accept=".xlsx" multiple hidden><span>엑셀 여러 파일 가능 · 파일당 최대 15MB</span></div>',
+ '<div class="gx-upload"><label class="btn secondary" for="plan-input">① 평가계획 PDF 선택</label><label class="btn primary" for="gx-file">② 일람표 Excel 선택</label><input type="file" id="gx-file" accept=".xlsx" multiple hidden><span>엑셀 여러 파일 가능 · 파일당 최대 15MB</span></div>',
  '<div class="notice neutral"><div><b>현재 적용할 평가계획</b><p id="gx-plan"></p></div></div>',
  '<div id="gx-status" class="helper">엑셀을 넣으면 전체 점수와 학생별 합계·응시생수·총점·평균을 검사합니다.</div>',
  '<div id="gx-summary" class="summary-grid"></div>',
@@ -47,7 +47,7 @@ function gxInit(){
  gx("gx-problems").addEventListener("change",gxRenderAudit);
  gx("gx-export").addEventListener("click",gxExport);
  gx("gx-export-csv").addEventListener("click",gxExportCsv);
- document.querySelector("#plan-scope")?.addEventListener("change",gxTitle);
+ document.querySelector("#plan-scope")?.addEventListener("change",()=>{gxClearResults();gxTitle()});
  document.querySelector("#plan-input")?.addEventListener("change",()=>setTimeout(gxTitle,700));
  gxTitle();
 }
@@ -160,4 +160,13 @@ function gxExportCsv(){
  const list=sgX.results.flatMap(r=>r.audit).filter(r=>r.kind!=="ok");
  downloadCSV("수행평가_이상점수_익명.csv",["학급","파일","시트","순번","셀","과목","영역","점수","만점","판정","사유"],list.map(r=>[r.classLabel,r.file,r.sheet,r.number,r.cell,r.subject,r.name,r.score,r.max,r.label,r.detail]));
 }
+function gxClearResults(){
+ if(!sgX.results.length)return;
+ sgX.parsed=[];sgX.results=[];sgX.errors=[];sgX.mapping={};sgX.reference=null;
+ if(gx("gx-results"))gx("gx-results").hidden=true;
+ if(gx("gx-summary"))gx("gx-summary").innerHTML="";
+ if(gx("gx-status"))gx("gx-status").textContent="평가계획이 변경되었습니다. 일람표 Excel을 다시 올려 검증하세요.";
+}
+const gxOriginalImportPlan=importPlan;
+importPlan=async function(file){gxClearResults();try{return await gxOriginalImportPlan(file)}finally{if(gx("gx-plan"))gxTitle()}};
 document.addEventListener("DOMContentLoaded",gxInit);
