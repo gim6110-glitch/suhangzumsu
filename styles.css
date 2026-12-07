@@ -3,3 +3,16 @@
 .scope-picker{display:flex;align-items:center;gap:9px;white-space:nowrap;color:#6f8092;font-weight:700;font-size:12px}
 .scope-picker select{padding:10px 12px;background:#f3f7fb;color:#17436c;font-size:13px;font-weight:750;border:1px solid #d8e3ef;border-radius:9px;max-width:195px}
 @media(max-width:760px){.scope-picker{font-size:11px}.scope-picker select{max-width:135px;font-size:11px;padding:8px}.github{display:none}}
+
+/* Excel assessment audit */
+.gx-upload{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 0 18px}
+.gx-upload span{font-size:13px;color:var(--muted,#69788a)}
+#gx-panel{margin-bottom:25px}
+#gx-panel .summary-grid{margin:15px 0 20px}
+#gx-panel h3{font-size:17px;margin:24px 0 12px}
+#gx-panel .table-wrap{max-height:640px;overflow:auto;margin-bottom:18px}
+#gx-panel table td,#gx-panel table th{font-size:13px;vertical-align:middle}
+#gx-panel table th{white-space:nowrap;position:sticky;top:0;z-index:1;background:var(--panel,#f8fafc)}
+#gx-panel .gx-map{display:flex;align-items:center;gap:9px;margin:10px 0;flex-wrap:wrap;color:#3c546c}
+#gx-panel .gx-map select{min-width:250px;max-width:100%;padding:9px 10px;border:1px solid #cbd6e2;border-radius:9px;background:#fff}
+@media(max-width:760px){#gx-panel .section-top{align-items:start;gap:12px}#gx-panel .section-top .actions{flex-wrap:wrap}#gx-panel .gx-map select{width:100%}}
